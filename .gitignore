@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+
+# Production build
+dist/
+*.env*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Binary
+.DS_Store
+
+# Vite/PWA
+/index.html
+
+# Test / Coverage
+/coverage/
+/.nyc_output/
+
+# Swagger / API docs
+/docs/openapi.json
+
+# Production
+/.vite
