@@ -25,33 +25,37 @@ export default {
       return handleAPI(request, url)
     }
 
-    // Serve static assets from dist
-    if (url.pathname === '/') {
-      return fetch('dist/index.html', { headers: { 'Cache-Control': 'public, max-age=31536000' } })
-    }
+    // Serve SPA HTML for all other routes (single-page app pattern)
+    // This replaces the failed fetch('dist/index.html') call
+    const spaHtml = `<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ShadowPing" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <title>ShadowPing – GPS-Fangspiel</title>
+    <meta name="description" content="ShadowPing – GPS tag game with friends" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/assets/index.js"></script>
+  </body>
+</html>`
 
-    // Serve static files
-    const filePath = url.pathname === '/dist' ? 'dist/index.html' : `dist${url.pathname}`
-    const allowedExt = ['.js', '.css', '.html', '.svg', '.png', '.jpg', '.ico', '.wasm', '.json']
-
-    const ext = filePath.slice(filePath.lastIndexOf('.'))
-    if (!allowedExt.includes(ext)) {
-      return new Response('Not Found', { status: 404, headers: corsHeaders })
-    }
-
-    try {
-      const response = await fetch(filePath, {
-        headers: { 'Cache-Control': 'public, max-age=31536000' }
-      })
-      const newResponse = new Response(response.body, response)
-      newResponse.headers.headers.forEach((value, key) => {
-        if (key.toLowerCase().startsWith('cache-control')) newResponse.headers.set(key, value)
-      })
-      newResponse.headers.set('Access-Control-Allow-Origin', origin)
-      return newResponse
-    } catch {
-      return new Response('Not Found', { status: 404, headers: corsHeaders })
-    }
+    return new Response(spaHtml, {
+      headers: {
+        'Content-Type': 'text/html',
+        'Cache-Control': 'public, max-age=31536000',
+        ...corsHeaders
+      }
+    })
   }
 }
 
@@ -59,7 +63,7 @@ const websocketClients = new Set()
 
 function handleWebSocket(request) {
   const { socket } = request.headers.get('connection') || ''
-  
+
   const [client, server] = Object.fromEntries(
     Object.entries(WebSocketPair()).map(([k, v]) => [k, v])
   )
@@ -92,31 +96,20 @@ function handleWebSocket(request) {
 
 function handleAPI(request, url) {
   const path = url.pathname.replace('/api/', '')
-  
+
   const corsHeaders = { 'Access-Control-Allow-Origin': '*' }
 
   if (path === 'status') {
     return new Response(
       JSON.stringify({ status: 'ok', host: 'shadowping.twils.de' }),
-      { 
-        headers: { 
-          'Content-Type': 'application/json',
-          ...corsHeaders 
-        } 
-      }
+      { headers: { 'Content-Type': 'application/json', ...corsHeaders } }
     )
   }
 
   if (path === 'notify') {
-    // Handle notification broadcast via WebSocket
     return new Response(
       JSON.stringify({ status: 'broadcast_queued' }),
-      { 
-        headers: { 
-          'Content-Type': 'application/json',
-          ...corsHeaders 
-        } 
-      }
+      { headers: { 'Content-Type': 'application/json', ...corsHeaders } }
     )
   }
 
