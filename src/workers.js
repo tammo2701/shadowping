@@ -66,36 +66,27 @@ export default {
       return new Response('Not Found', { status: 404 })
     }
 
-    // Serve SPA HTML for all other routes (single-page app pattern)
-    const spaHtml = `<!DOCTYPE html>
-<html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0f172a" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="ShadowPing" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/icon-180.png" />
-    <title>ShadowPing – GPS-Fangspiel</title>
-    <meta name="description" content="ShadowPing – GPS tag game with friends" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/assets/index.js"></script>
-  </body>
-</html>`
+    // SPA fallback: serve the actual Vite-generated index.html so routes such
+    // as /auth and /join/:code reference the hashed production bundles.
+    if (!env.ASSETS) {
+      return new Response('Assets binding is not configured', { status: 500 })
+    }
 
-    return new Response(spaHtml, {
-      headers: {
-        'Content-Type': 'text/html',
-        'Cache-Control': 'public, max-age=31536000',
-        ...corsHeaders
-      }
+    const indexRequest = new Request(new URL('/index.html', request.url), {
+      headers: request.headers,
     })
+    const indexResponse = await env.ASSETS.fetch(indexRequest)
+    if (!indexResponse.ok) {
+      return new Response('Not Found', { status: 404, headers: corsHeaders })
+    }
+
+    const response = new Response(indexResponse.body, indexResponse)
+    response.headers.set('Content-Type', 'text/html; charset=utf-8')
+    response.headers.set('Cache-Control', 'no-cache')
+    for (const [key, value] of Object.entries(corsHeaders)) {
+      response.headers.set(key, value)
+    }
+    return response
   }
 }
 
