@@ -25,8 +25,48 @@ export default {
       return handleAPI(request, url)
     }
 
+    // Serve static assets via ASSETS binding
+    if (url.pathname.startsWith('/assets/') ||
+        url.pathname.startsWith('/manifest') || 
+        url.pathname.startsWith('/icon') ||
+        url.pathname.startsWith('/favicon') ||
+        url.pathname.startsWith('/robots') ||
+        url.pathname.startsWith('/sw.js') ||
+        url.pathname.startsWith('/google') ||
+        url.pathname === '/icon.svg' ||
+        url.pathname === '/icon-180.png' ||
+        url.pathname === '/icon-512.png' ||
+        url.pathname === '/icon-maskable.svg') {
+      
+      // Use the ASSETS binding to serve static files
+      if (env.ASSETS) {
+        const assetResponse = await env.ASSETS.fetch(request)
+        if (assetResponse.ok) {
+          const newResponse = new Response(assetResponse.body, assetResponse)
+          newResponse.headers.set('Cache-Control', 'public, max-age=31536000')
+          return newResponse
+        }
+      }
+      
+      // Fallback: try direct fetch (for local dev)
+      try {
+        const assetUrl = new URL(url.pathname, request.url)
+        const response = await fetch(assetUrl, {
+          headers: { 'Cache-Control': 'public, max-age=31536000' }
+        })
+        if (response.ok) {
+          const newResponse = new Response(response.body, response)
+          newResponse.headers.set('Cache-Control', 'public, max-age=31536000')
+          return newResponse
+        }
+      } catch (e) {
+        // Fall through to 404
+      }
+      
+      return new Response('Not Found', { status: 404 })
+    }
+
     // Serve SPA HTML for all other routes (single-page app pattern)
-    // This replaces the failed fetch('dist/index.html') call
     const spaHtml = `<!DOCTYPE html>
 <html lang="de">
   <head>
