@@ -1,0 +1,597 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Material Design 3 – Light Theme für ShadowPing (Blau)
+   ============================================================ */
+
+:root {
+  /* Native Form-Elemente (Inputs, Range) im Light-Mode anpassen */
+  color-scheme: light;
+
+  /* Primary – Blau (M3 Blue) */
+  --md-primary:              #0061A4;
+  --md-on-primary:           #FFFFFF;
+  --md-primary-container:    #D1E4FF;
+  --md-on-primary-container: #001D36;
+
+  /* Secondary */
+  --md-secondary:              #535F70;
+  --md-on-secondary:           #FFFFFF;
+  --md-secondary-container:    #D7E3F7;
+  --md-on-secondary-container: #101C2B;
+
+  /* Tertiary – Blau-Grün */
+  --md-tertiary:              #006874;
+  --md-on-tertiary:           #FFFFFF;
+  --md-tertiary-container:    #97F0FF;
+  --md-on-tertiary-container: #001F24;
+
+  /* Error – Rot (für Hunter / Fehler) */
+  --md-error:              #BA1A1A;
+  --md-on-error:           #FFFFFF;
+  --md-error-container:    #FFDAD6;
+  --md-on-error-container: #410002;
+
+  /* Surface */
+  --md-background:     #F8FAFE;
+  --md-surface:        #F8FAFE;
+  --md-on-background:  #1A1C1E;
+  --md-on-surface:     #1A1C1E;
+
+  /* Surface Containers */
+  --md-surface-container-lowest:  #FFFFFF;
+  --md-surface-container-low:     #F2F4F8;
+  --md-surface-container:         #ECF0F4;
+  --md-surface-container-high:    #E6EBF0;
+  --md-surface-container-highest: #E1E5EA;
+
+  /* Outline */
+  --md-outline:             #73777F;
+  --md-outline-variant:     #C3C7CF;
+  --md-on-surface-variant:  #43474E;
+
+  /* Game-spezifisch */
+  --md-hunter:           #BA1A1A;
+  --md-hunter-container: #FFDAD6;
+  --md-runner:           #0061A4;
+  --md-runner-container: #D1E4FF;
+
+  /* Safe area */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+
+  /* Motion tokens */
+  --ease-out:      cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:   cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer:   cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-fast:  150ms;
+  --duration-short: 200ms;
+  --duration-base:  300ms;
+}
+
+/* ============================================================
+   Material Design 3 – Dark Theme für ShadowPing (Blau)
+   Aktiv via <html data-theme="dark"> (Einstellungen / System)
+   ============================================================ */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Primary – Blau (M3 Blue, Dark) */
+  --md-primary:              #9ECBFF;
+  --md-on-primary:           #003258;
+  --md-primary-container:    #00497A;
+  --md-on-primary-container: #D1E4FF;
+
+  /* Secondary */
+  --md-secondary:              #BBC7DB;
+  --md-on-secondary:           #253140;
+  --md-secondary-container:    #3B4857;
+  --md-on-secondary-container: #D7E3F7;
+
+  /* Tertiary – Blau-Grün */
+  --md-tertiary:              #4DD9E6;
+  --md-on-tertiary:           #00363D;
+  --md-tertiary-container:    #004F58;
+  --md-on-tertiary-container: #97F0FF;
+
+  /* Error – Rot (für Hunter / Fehler) */
+  --md-error:              #FFB4AB;
+  --md-on-error:           #690005;
+  --md-error-container:    #93000A;
+  --md-on-error-container: #FFDAD6;
+
+  /* Surface */
+  --md-background:     #111418;
+  --md-surface:        #111418;
+  --md-on-background:  #E1E2E6;
+  --md-on-surface:     #E1E2E6;
+
+  /* Surface Containers */
+  --md-surface-container-lowest:  #0C0E11;
+  --md-surface-container-low:     #191C1F;
+  --md-surface-container:         #1D2024;
+  --md-surface-container-high:    #27292D;
+  --md-surface-container-highest: #323439;
+
+  /* Outline */
+  --md-outline:             #8D9199;
+  --md-outline-variant:     #44474E;
+  --md-on-surface-variant:  #C4C7CE;
+
+  /* Game-spezifisch */
+  --md-hunter:           #FFB4AB;
+  --md-hunter-container: #93000A;
+  --md-runner:           #9ECBFF;
+  --md-runner-container: #00497A;
+}
+
+/* ── Base ── */
+* { -webkit-tap-highlight-color: transparent; }
+
+html {
+  /* iOS: kein automatisches Zoomen beim Fokussieren von Eingabefeldern */
+  -webkit-text-size-adjust: 100%;
+  /* Doppel-Tap-Zoom auf iOS/Android verhindern – Buttons reagieren sofort */
+  touch-action: manipulation;
+  /* iOS: kein Long-Press-Callout (Auswahl/Lupe) auf Markern/Buttons */
+  -webkit-touch-callout: none;
+}
+
+html, body {
+  /* Kein Overscroll-Bounce / Pull-to-Refresh im App-Kontext */
+  overscroll-behavior-y: none;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: var(--md-background);
+  color: var(--md-on-background);
+  font-family: 'Google Sans', 'Roboto', system-ui, sans-serif;
+}
+
+/* In-game controls should respond like direct-touch controls in a native app. */
+.game-screen button {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.game-screen button:active:not(:disabled) { filter: brightness(.9); }
+
+/* Keep the game canvas independent of route/main sizing in mobile WebViews. */
+.game-screen-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Tailwind vh-Utilities folgen der dynamischen Browserfläche auf iOS und
+   Android. Der erste Wert bleibt der Fallback für ältere Browser. */
+.min-h-screen { min-height: 100vh; min-height: 100dvh; }
+.h-screen { height: 100vh; height: 100dvh; }
+
+/* iOS Safari zoomt bei Fokus automatisch in Felder unter 16px hinein. */
+input, select, textarea { font-size: max(16px, 1em); }
+
+/* ── M3 Typography Scale ── */
+.m3-display-large  { font-size: 57px; line-height: 64px; font-weight: 400; letter-spacing: -0.25px; }
+.m3-display-medium { font-size: 45px; line-height: 52px; font-weight: 400; }
+.m3-display-small  { font-size: 36px; line-height: 44px; font-weight: 400; }
+.m3-headline-large  { font-size: 32px; line-height: 40px; font-weight: 400; }
+.m3-headline-medium { font-size: 28px; line-height: 36px; font-weight: 400; }
+.m3-headline-small  { font-size: 24px; line-height: 32px; font-weight: 400; }
+.m3-title-large  { font-size: 22px; line-height: 28px; font-weight: 400; }
+.m3-title-medium { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0.15px; }
+.m3-title-small  { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.1px; }
+.m3-body-large  { font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0.5px; }
+.m3-body-medium { font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0.25px; }
+.m3-body-small  { font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0.4px; }
+.m3-label-large  { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.1px; }
+.m3-label-medium { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; }
+.m3-label-small  { font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; }
+
+/* ── M3 Elevation (tonal surface + shadow) ── */
+.m3-elevation-0 { background: var(--md-surface); }
+.m3-elevation-1 { background: var(--md-surface-container-low);     box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+.m3-elevation-2 { background: var(--md-surface-container);         box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08); }
+.m3-elevation-3 { background: var(--md-surface-container-high);    box-shadow: 0 4px 8px rgba(0,0,0,.12); }
+.m3-elevation-4 { background: var(--md-surface-container-highest); box-shadow: 0 6px 10px rgba(0,0,0,.14); }
+
+/* ── M3 Components ── */
+
+/* Cards */
+.m3-card {
+  background: var(--md-surface-container-low);
+  border-radius: 28px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+}
+.m3-card-filled {
+  background: var(--md-surface-container-highest);
+  border-radius: 28px;
+}
+.m3-card-outlined {
+  background: var(--md-surface);
+  border-radius: 28px;
+  border: 1px solid var(--md-outline-variant);
+}
+
+/* Buttons */
+.m3-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; border-radius: 100px; padding: 10px 24px;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.1px;
+  transition: box-shadow var(--duration-short) var(--ease-out), opacity var(--duration-short) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer; border: none; outline: none;
+}
+.m3-btn:active { transform: scale(0.97); }
+.m3-btn:disabled { opacity: 0.38; pointer-events: none; }
+
+.m3-btn-filled {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: 0 1px 2px rgba(0,0,0,.15);
+}
+@media (hover: hover) and (pointer: fine) {
+  .m3-btn-filled:hover { box-shadow: 0 2px 4px rgba(0,97,164,.25); }
+  /* Hover-Tint nur für feine Zeiger – Touch löst sonst Phantom-Hover aus */
+  .hover-tint:hover { background: var(--md-surface-container-highest); }
+}
+
+.m3-btn-tonal {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.m3-btn-outlined {
+  background: transparent;
+  color: var(--md-primary);
+  border: 1px solid var(--md-outline);
+}
+
+.m3-btn-text {
+  background: transparent;
+  color: var(--md-primary);
+  padding: 10px 12px;
+}
+
+/* FAB */
+.m3-fab {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: 16px;
+  width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,.15);
+  border: none; cursor: pointer;
+  transition: box-shadow var(--duration-short) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+.m3-fab:active { transform: scale(0.95); }
+
+.m3-fab-large {
+  border-radius: 28px;
+  width: 96px; height: 96px;
+}
+
+/* Navigation Bar */
+.m3-nav-bar {
+  background: var(--md-surface-container);
+  border-top: 1px solid var(--md-outline-variant);
+  display: flex; align-items: center; justify-content: space-around;
+  padding: 12px 0;
+  padding-bottom: calc(12px + var(--sab));
+}
+.m3-nav-item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; min-width: 64px; cursor: pointer;
+}
+.m3-nav-indicator {
+  border-radius: 100px; width: 64px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+}
+.m3-nav-item.active .m3-nav-indicator {
+  background: var(--md-secondary-container);
+}
+
+/* Top App Bar */
+.m3-top-bar {
+  background: var(--md-surface);
+  padding: calc(var(--sat) + 8px) 16px 8px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+.m3-top-bar-center {
+  justify-content: center; text-align: center;
+}
+
+/* Text Field */
+.m3-text-field {
+  background: var(--md-surface-container-highest);
+  border: none;
+  border-bottom: 1px solid var(--md-on-surface-variant);
+  border-radius: 4px 4px 0 0;
+  padding: 16px;
+  font-size: 16px;
+  color: var(--md-on-surface);
+  width: 100%;
+  transition: border-color var(--duration-short) var(--ease-out);
+  outline: none;
+}
+.m3-text-field:focus {
+  border-bottom: 2px solid var(--md-primary);
+}
+
+.m3-text-field-outlined {
+  background: transparent;
+  border: 1px solid var(--md-outline);
+  border-radius: 4px;
+  padding: 14px 16px;
+  font-size: 16px;
+  color: var(--md-on-surface);
+  width: 100%;
+  outline: none;
+  transition: border-color var(--duration-short) var(--ease-out);
+}
+.m3-text-field-outlined:focus {
+  border: 2px solid var(--md-primary);
+  padding: 13px 15px;
+}
+
+/* Switch (M3 style) – Thumb bewegt sich per transform, keine Layout-Animierung */
+.m3-switch {
+  position: relative; width: 52px; height: 32px;
+  border-radius: 100px; cursor: pointer;
+  transition: background-color var(--duration-short) var(--ease-out), border-color var(--duration-short) var(--ease-out);
+  border: 2px solid;
+  flex-shrink: 0;
+}
+.m3-switch.off {
+  background: var(--md-surface-container-highest);
+  border-color: var(--md-outline);
+}
+.m3-switch.on {
+  background: var(--md-primary);
+  border-color: var(--md-primary);
+}
+.m3-switch-thumb {
+  position: absolute; top: 50%; left: 4px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--md-outline);
+  transform: translateY(-50%);
+  transition: transform var(--duration-short) var(--ease-out), background-color var(--duration-short) var(--ease-out);
+}
+.m3-switch.on .m3-switch-thumb {
+  background: var(--md-on-primary);
+  transform: translateY(-50%) translateX(20px) scale(1.5);
+}
+
+/* Slider (M3 style) – eigener Track mit Füllung in Primary, großer Thumb.
+   touch-action:none verhindert Seiten-Scroll beim Draggen auf Mobil. */
+.m3-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+.m3-slider:focus { outline: none; }
+
+.m3-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 100px;
+  background: linear-gradient(to right,
+    var(--md-primary) var(--slider-fill, 0%),
+    var(--md-surface-container-highest) var(--slider-fill, 0%));
+}
+.m3-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px; height: 20px;
+  margin-top: -8px; /* (4px Track − 20px Thumb) / 2 → Thumb zentriert */
+  border-radius: 50%;
+  background: var(--md-primary);
+  border: 2px solid var(--md-surface);
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.m3-slider:active::-webkit-slider-thumb { transform: scale(1.2); }
+.m3-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--md-primary-container); }
+
+.m3-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 100px;
+  background: var(--md-surface-container-highest);
+}
+.m3-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 100px;
+  background: var(--md-primary);
+}
+.m3-slider::-moz-range-thumb {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--md-primary);
+  border: 2px solid var(--md-surface);
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.m3-slider:active::-moz-range-thumb { transform: scale(1.2); }
+.m3-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--md-primary-container); }
+
+/* Chips */
+.m3-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  border-radius: 8px; padding: 6px 16px;
+  font-size: 14px; font-weight: 500;
+  border: 1px solid var(--md-outline-variant);
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  cursor: pointer; transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.m3-chip.selected {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-color: transparent;
+}
+
+/* Dialog / Bottom Sheet */
+.m3-dialog {
+  background: var(--md-surface-container-high);
+  border-radius: 28px;
+  padding: 24px;
+  max-width: 312px; width: 100%;
+}
+.m3-bottom-sheet {
+  background: var(--md-surface-container-low);
+  border-radius: 28px 28px 0 0;
+}
+
+/* Safe area helpers */
+.pt-safe { padding-top: var(--sat); }
+.pb-safe { padding-bottom: var(--sab); }
+.pt-safe-16 { padding-top: calc(var(--sat) + 16px); }
+.pb-safe-16 { padding-bottom: calc(var(--sab) + 16px); }
+
+/* ── Dynamische Viewport-Höhe (dvh) mit vh-Fallback ──
+   Ältere iOS-Safari (< 15.4) kann kein dvh – dann auf vh zurückfallen,
+   sonst würde z.B. das Spielfeld ohne feste Höhe zusammenklappen. */
+.dvh-100 { height: 100vh; height: 100dvh; }
+.max-h-dvh-70 { max-height: 70vh; max-height: 70dvh; }
+.max-h-dvh-85 { max-height: 85vh; max-height: 85dvh; }
+.max-h-dvh-90 { max-height: 90vh; max-height: 90dvh; }
+/* Settings-Panel: mobil volle Bildschirmhöhe (alles sichtbar/scrollbar),
+   ab md als zentrierte Karte mit max-height. Eigene Klasse statt Tailwind-
+   Utilities, weil unlayered CSS im Cascade über @layer utilities gewinnt. */
+.sheet-settings { height: 100vh; height: 100dvh; }
+@media (min-width: 768px) {
+  .sheet-settings { height: auto; max-height: 90vh; max-height: 90dvh; }
+}
+
+/* Shared layout for setting rows inside the app's Material cards. */
+.settings-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+.settings-line:last-child { border-bottom: 0; }
+.settings-line-column { align-items: flex-start; flex-direction: column; }
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { transform: translate3d(0,100%,0); }
+  to   { transform: translate3d(0,0,0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes bannerIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes tabIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes alertPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(0.95); }
+}
+
+/* Enter-Utility-Klassen.
+   will-change bei den Full-Screen-Sheets/Overlays: Die Elemente werden vor
+   dem Animationsstart auf eine eigene Compositor-Layer gehoben – verhindert
+   den Layer-Promotion-Pop und damit Ruckeln beim Öffnen auf schwächeren
+   Geräten. (Kleine Banners nutzen anim-banner und sind davon ausgenommen.) */
+.anim-fade   { animation: fadeIn var(--duration-short) var(--ease-out); will-change: opacity; }
+.anim-pop    { animation: popIn var(--duration-short) var(--ease-out); will-change: transform, opacity; }
+.anim-sheet  { animation: slideUp var(--duration-base) var(--ease-drawer); will-change: transform; }
+.anim-banner { animation: bannerIn var(--duration-short) var(--ease-out); }
+.anim-view   { animation: viewIn var(--duration-short) var(--ease-out); }
+.anim-tab    { animation: tabIn var(--duration-short) var(--ease-out); }
+.anim-scale-top { transform-origin: top; animation: scaleIn var(--duration-short) var(--ease-out); }
+.anim-alert-pulse { animation: alertPulse 2s ease-in-out infinite; }
+
+/* ── Marker pulse (Karte) ── */
+@keyframes markerPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251,191,36,.6), 0 2px 10px rgba(0,0,0,.3); }
+  50%       { box-shadow: 0 0 0 12px rgba(251,191,36,0), 0 2px 10px rgba(0,0,0,.3); }
+}
+.marker-pulse { animation: markerPulse 1.5s ease-in-out infinite; }
+
+/* ── ShadowPing sign in and sign up ── */
+.auth-page { min-height: 100svh; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--md-background); }
+.auth-brand { width: min(100%, 390px); margin: 0 0 20px !important; text-align: center; }
+.auth-brand > div:first-child { width: 44px; height: 44px; margin: 0 auto 14px !important; border-radius: 13px; box-shadow: 0 2px 6px rgba(0,0,0,.08) !important; }
+.auth-brand > div:first-child svg { width: 26px; height: 26px; }
+.auth-brand h1 { color: var(--md-on-background) !important; font-size: 26px; line-height: 32px; font-weight: 650; letter-spacing: -.6px; }
+.auth-brand p { margin-top: 3px; color: var(--md-on-surface-variant) !important; }
+.auth-card { width: min(100%, 430px); padding: 26px 32px 24px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent); border-radius: 16px; background: var(--md-surface); box-shadow: 0 8px 24px rgba(21, 39, 56, .07); }
+.auth-tabs,.auth-form,.auth-divider,.auth-oauth { width: 100%; }
+.auth-tabs { padding: 3px; margin: 0 0 20px !important; border-radius: 9px !important; background: var(--md-surface-container) !important; }
+.auth-tabs button { min-height: 38px; border-radius: 6px !important; color: var(--md-on-surface-variant) !important; }
+.auth-tabs button[aria-selected="true"] { color: var(--md-on-surface) !important; background: var(--md-surface) !important; box-shadow: 0 1px 2px rgba(0,0,0,.1) !important; }
+.auth-form { display: flex; flex-direction: column; gap: 16px !important; }
+.auth-label { display: block; margin: 0 0 6px !important; color: var(--md-on-surface) !important; font-size: 13px; font-weight: 550; }
+.auth-input { width: 100%; height: 46px; padding: 0 12px !important; border: 1px solid var(--md-outline-variant) !important; border-radius: 6px !important; background: var(--md-surface) !important; color: var(--md-on-surface) !important; font-size: 16px !important; outline: none; }
+.auth-input:focus { padding: 0 12px !important; border-color: var(--md-primary) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-primary) 14%, transparent); }
+.auth-submit { min-height: 46px; margin-top: 2px; border-radius: 6px; font-weight: 600; }
+.auth-message { border-radius: 6px; }
+.auth-divider { gap: 12px !important; margin: 18px 0 !important; color: var(--md-on-surface-variant); font-size: 12px; }
+.auth-divider::before,.auth-divider::after { content: ''; height: 1px; flex: 1; background: var(--md-outline-variant); }
+.auth-oauth { display: flex; flex-direction: column; gap: 8px; }
+.auth-oauth-button { min-height: 44px; border-radius: 6px !important; border-color: var(--md-outline-variant) !important; color: var(--md-on-surface) !important; background: var(--md-surface) !important; font-size: 13px !important; font-weight: 500 !important; }
+.auth-oauth-button:hover { background: var(--md-surface-container-low) !important; }
+.auth-oauth > button:not(.auth-oauth-button) { padding: 8px; color: var(--md-primary) !important; font-size: 13px; }
+.auth-oauth > div > .auth-oauth-button { min-height: 42px; }
+.auth-legal { display: flex; justify-content: center; margin: 20px 0 0 !important; color: var(--md-on-surface-variant) !important; font-size: 12px !important; }
+.auth-legal a { text-decoration: none; }
+.auth-legal a:hover { color: var(--md-primary); }
+@media (max-width: 480px) {
+  .auth-page { justify-content: flex-start; padding: max(34px, calc(var(--sat) + 20px)) 18px calc(24px + var(--sab)); }
+  .auth-brand { margin-bottom: 18px !important; }
+  .auth-card { padding: 22px 20px 20px; border-radius: 14px; }
+}
+@media (max-width: 340px) { .auth-page { padding-left: 15px; padding-right: 15px; } }
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--md-outline-variant); border-radius: 4px; }
+
+/* ── Reduced Motion ──
+   Bewegung wird auf kurze Opacity-/Farb-Übergänge reduziert,
+   Endzustände bleiben erhalten. Spinner/Bounce/Infinite werden gestoppt. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

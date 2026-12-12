@@ -1,0 +1,32 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# damit neue App-Versionen und der Update-Hinweis zeitnah erkannt werden.
+/index.html
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# APK: beim Aufruf direkt herunterladen statt anzeigen.
+# X-Robots-Tag noindex = zusätzliches Signal, dass Google die Datei nicht indexiert.
+/shadowping.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="Shadowping.apk"
+  Cache-Control: public, max-age=604800
+  X-Robots-Tag: noindex
+
+# Banner-Bilder: als normale Bilder ausliefern + cachen
+/ShadowPing_Feature_1024x500.png
+  Content-Type: image/png
+  Cache-Control: public, max-age=604800
+
+/ShadowPing_Feature_3840x2160.png
+  Content-Type: image/png
+  Cache-Control: public, max-age=604800
