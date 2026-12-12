@@ -14,7 +14,17 @@ ShadowPing is a GPS-based multiplayer chase game. Players create private lobbies
 - Supabase Auth, Postgres, Realtime, and Edge Functions
 - MapLibre GL
 - Tailwind CSS
-- Cloudflare Workers with static assets and WebSocket handling
+- Cloudflare Workers with static assets and lightweight API routes
+
+## Runtime architecture
+
+Cloudflare and Supabase run together, but they do not duplicate realtime traffic:
+
+- Cloudflare serves the built application and Worker HTTP routes through its global CDN.
+- Supabase owns Auth, Postgres, Realtime subscriptions, and gameplay state.
+- GPS updates are written once to Supabase and delivered through its Realtime WebSocket infrastructure.
+
+Using a second Cloudflare WebSocket relay for the same updates would add another state path, deployment target, and failure mode without an automatic latency improvement. A Cloudflare Durable Object should only be introduced for a measured use case that Supabase Realtime cannot satisfy.
 
 ## Local development
 

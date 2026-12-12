@@ -15,9 +15,13 @@ export default {
       return new Response(null, { headers: corsHeaders })
     }
 
-    // WebSocket upgrade request
-    if (request.headers.get('upgrade') === 'websocket') {
-      return handleWebSocket(request)
+    // Realtime game traffic uses Supabase Realtime. Do not maintain a second,
+    // inconsistent WebSocket broadcast path in this Worker.
+    if (request.headers.get('upgrade')?.toLowerCase() === 'websocket') {
+      return new Response('Realtime is provided by Supabase Realtime', {
+        status: 501,
+        headers: corsHeaders,
+      })
     }
 
     // API routes
@@ -88,41 +92,6 @@ export default {
     }
     return response
   }
-}
-
-const websocketClients = new Set()
-
-function handleWebSocket(request) {
-  const { socket } = request.headers.get('connection') || ''
-
-  const [client, server] = Object.fromEntries(
-    Object.entries(WebSocketPair()).map(([k, v]) => [k, v])
-  )
-
-  server.accept()
-
-  websocketClients.add(client)
-
-  client.addEventListener('message', (event) => {
-    const data = event.data
-    for (const other of websocketClients) {
-      if (other !== client && other.readyState === other.OPEN) {
-        other.send(data)
-      }
-    }
-  })
-
-  client.addEventListener('close', () => {
-    websocketClients.delete(client)
-  })
-
-  return new Response(null, {
-    status: 101,
-    headers: {
-      'connection': 'upgrade',
-      'upgrade': 'websocket'
-    }
-  })
 }
 
 function handleAPI(request, url) {

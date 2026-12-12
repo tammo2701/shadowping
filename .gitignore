@@ -2,11 +2,20 @@
 node_modules/
 pnpm-lock.yaml
 yarn.lock
-package-lock.json
 
-# Production build
+# Production build and legacy generated bundles
 dist/
-*.env*
+/assets/
+/.vite
+/*.apk
+
+# Environment files (never commit real credentials)
+.env
+.env.*
+!.env.example
+
+# Local Supabase metadata
+supabase/.temp/
 
 # IDE
 .vscode/
@@ -14,18 +23,11 @@ dist/
 *.swp
 *.swo
 
-# Binary
-.DS_Store
-
-# Vite/PWA
-/index.html
-
-# Test / Coverage
+# Tests and coverage
 /coverage/
 /.nyc_output/
-
-# Swagger / API docs
 /docs/openapi.json
 
-# Production
-/.vite
+# OS files
+.DS_Store
+Thumbs.db
