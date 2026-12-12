@@ -57,7 +57,7 @@ function PageMetadata() {
     if (description) description.setAttribute('content', meta.description)
 
     const canonical = document.querySelector('link[rel="canonical"]')
-    if (canonical) canonical.setAttribute('href', `https://shadowping.pages.dev${canonicalPath}`)
+    if (canonical) canonical.setAttribute('href', `https://shadowping.twils.de${canonicalPath}`)
 
     const robots = document.querySelector('meta[name="robots"]')
     if (robots) robots.setAttribute('content', page === 'app' && (path === '/' || path === '/auth')
@@ -69,7 +69,7 @@ function PageMetadata() {
     const socialDescription = document.querySelector('meta[property="og:description"]')
     if (socialDescription) socialDescription.setAttribute('content', meta.description)
     const socialUrl = document.querySelector('meta[property="og:url"]')
-    if (socialUrl) socialUrl.setAttribute('content', `https://shadowping.pages.dev${canonicalPath}`)
+    if (socialUrl) socialUrl.setAttribute('content', `https://shadowping.twils.de${canonicalPath}`)
     const twitterTitle = document.querySelector('meta[name="twitter:title"]')
     if (twitterTitle) twitterTitle.setAttribute('content', meta.title)
     const twitterDescription = document.querySelector('meta[name="twitter:description"]')

@@ -427,7 +427,7 @@ export default function Lobby() {
   function openQR() {
     setShowQR(true)
     if (qrUrl) return
-    const url = `https://shadowping.pages.dev/join/${lobby.code}`
+    const url = `https://shadowping.twils.de/join/${lobby.code}`
     // QR lokal generieren – der Join-Code/Link geht nicht an einen Drittanbieter.
     QRCode.toDataURL(url, { width: 560, margin: 4, errorCorrectionLevel: 'M' })
       .then(u => setQrUrl(u))

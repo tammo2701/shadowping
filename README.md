@@ -1,142 +1,88 @@
-<<<<<<< HEAD
-# ShadowPing - GPS Tag Game
+# ShadowPing Web
 
-A free GPS tag game for Android and Web. Play with friends in real time: chase the runner as a hunter or escape the hunt.
+ShadowPing is a GPS-based multiplayer chase game. Players create private lobbies, invite friends, and play as hunters or runners in a browser, PWA, or native app wrapper.
 
-## 🌐 Live Demo
-- **Web**: https://shadowping.twils.de
-- **Cloudflare Workers** with WebSocket real-time updates
+## Production
 
-## 📱 Apps
-- **iOS App**: Available on App Store (or install via shadowping.twils.de)
-- **Android App**: Available on Google Play (or install via shadowping.twils.de)
+- Web app: <https://shadowping.twils.de>
+- Privacy notice: <https://shadowping.twils.de/datenschutz>
+- Support and account deletion: <gps.shadowping@gmail.com>
 
-## 🏗️ Architecture
+## Stack
 
-This project consists of three repositories:
+- React 18 and Vite 6
+- Supabase Auth, Postgres, Realtime, and Edge Functions
+- MapLibre GL
+- Tailwind CSS
+- Cloudflare Workers with static assets and WebSocket handling
 
-### 1. Web App (`/shadow`)
-- **Framework**: React 18 + Vite
-- **Hosting**: Cloudflare Workers (real-time WebSocket support)
-- **Mapping**: MapLibre GL for GPS-based maps
-- **Backend**: Supabase (Auth + PostgreSQL + Realtime)
-- **Styling**: Tailwind CSS 3
+## Local development
 
-### 2. iOS App (`/shadowios`)
-- **Language**: Swift 5.9 + SwiftUI
-- **WebView**: WKWebView with native bridges
-- **Notifications**: UserNotifications framework
-- **Location**: CoreLocation with background mode support
-
-### 3. Android App (`/shadowapp`)
-- **Language**: Kotlin + Jetpack Compose
-- **WebView**: WebView with AndroidBridge interface
-- **Notifications**: Firebase/Compat Notification support
-- **Location**: FusedLocationProviderClient
-
-## 🚀 Quick Start (Web)
+Requirements: Node.js 20 or newer.
 
 ```bash
-# Install dependencies
 npm install
-
-# Development mode
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview build
-npm run preview
 ```
 
-## 🔧 Configuration
+Create a local `.env` file based on `.env.example`:
 
-### Environment Variables
-Copy `.env.example` to `.env` and fill in your Supabase credentials:
+```dotenv
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=your-publishable-or-anon-key
+```
+
+Do not replace `VITE_SUPABASE_URL` with the ShadowPing website domain. It must remain the Supabase project endpoint.
+
+## Supabase Auth URLs
+
+In Supabase Dashboard, open **Authentication → Sign In / Providers → URL Configuration** (or **Authentication → URL Configuration**, depending on the dashboard version).
+
+Set:
+
+- Site URL: `https://shadowping.twils.de`
+- Web redirect: `https://shadowping.twils.de/auth`
+- Native app redirect: `shadowping://auth-callback`
+- Optional local development redirect: `http://localhost:5173/auth`
+
+The OAuth provider callback shown by Supabase normally remains:
+
+```text
+https://your-project-ref.supabase.co/auth/v1/callback
+```
+
+Copy that Supabase callback into the relevant Google, Discord, GitHub, Twitch, X, Spotify, or Facebook provider settings. Do not replace it with the ShadowPing website URL.
+
+## Build and deploy
 
 ```bash
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your_anon_key
+npm run build
+npx wrangler deploy
 ```
 
-### Cloudflare Workers
-1. Install Cloudflare CLI: `npm install -g wrangler`
-2. Login: `wrangler login`
-3. Deploy: `wrangler publish`
+Production deployment requires a Cloudflare API token with permission to edit Workers Scripts. For a new terminal session:
 
-## 🛠️ Development
+```powershell
+$env:CLOUDFLARE_API_TOKEN = "your-token"
+npx wrangler deploy
+```
 
-### Git Workflow
-- This repo uses **source-first** git workflow
-- `dist/` is gitignored - build artifacts are not committed
-- Run `npm run build` locally, then deploy to Cloudflare Workers
-- Source code in `src/` is what contributors see
+The token can also be stored permanently as a user environment variable. Do not commit it or the Supabase service-role key.
 
-### Adding Features
-1. Modify `src/` files as needed
-2. Update translations in `src/lib/i18n.jsx`
-3. Run `npm run build` to generate new `dist/`
-4. Deploy to Cloudflare Workers with `wrangler publish`
+## Repository contents
 
-## 📦 Available Scripts
+The repository contains application source and deployment configuration, including:
 
-| Script | Description |
-|--------|-------------|
-| `npm run dev` | Start Vite dev server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build |
+- `src/` — React application and Worker code
+- `public/` — static PWA files
+- `index.html` — Vite entry point and page metadata
+- `wrangler.toml` — Cloudflare Workers configuration
+- `.env.example` — required public client configuration
 
-## 🌍 Supported Languages
-- **German** (`de`) - Primary language
-- **English** (`en`) - Auto-detected from device language
-
-## 📄 License
-MIT License - see LICENSE file for details.
-=======
-# ShadowPing
-
-ShadowPing is a GPS-based multiplayer chase game for small groups. Create a private lobby, invite friends, then play as a hunter or runner. The web app works in a modern mobile or desktop browser and can be installed as a PWA. An Android app is also available.
-
-## Play
-
-- Web app: <https://shadowping.pages.dev>
-- Android download: <https://shadowping.pages.dev/shadowping.apk>
-- In-app privacy notice: <https://shadowping.pages.dev/datenschutz>
-- Data handling and security notes: [SECURITY.md](SECURITY.md)
-- Support and account deletion requests: <mailto:gps.shadowping@gmail.com>
-
-Location access is required for live gameplay. Camera access is optional and is used for scanning capture codes. Notifications are optional; browser and operating-system support varies. The app asks for these permissions in context.
-
-## Features
-
-- Private lobbies with invite codes and friend invitations
-- Hunter and runner roles, teams, configurable play areas, and short-range games
-- Live positions during a match, plus match results and location replay data
-- Friend requests, lobby status, and in-game event updates
-- German and English interface, light and dark themes, and installable PWA support
-
-## This repository
-
-This repository is the **deployment output**, not the application source. It contains the production files generated by Vite from a separate private source checkout. The React source, database schema, Supabase policies, and build configuration are not included here.
-
-Cloudflare Pages serves the contents of this repository's `master` branch at <https://shadowping.pages.dev>. To change the app, update the source project, create a production build, and commit the resulting deployment files here.
-
-Typical contents:
-
-- `index.html`, `assets/` — app entry point and generated bundles
-- `manifest.json`, `sw.js`, app icons — PWA metadata, offline shell, and notifications
-- `_headers`, `_redirects`, `robots.txt`, `sitemap.xml` — hosting and crawler configuration
-- `shadowping.apk` — Android download distributed with the web app
-- `README.md`, `SECURITY.md` — project and data-handling documentation
+`node_modules/`, `dist/`, and `.env` files are excluded from git. Build output is uploaded by Wrangler and should not be committed.
 
 ## Data and security
 
-The app sends account and gameplay data to Supabase. During an active match, GPS fixes are sent as a current position and as location-history records used by the results view. This source snapshot does not define automatic cleanup for that history. See [SECURITY.md](SECURITY.md) for the data flow, storage, retention caveats, and vulnerability-reporting contact. The in-app notice is at <https://shadowping.pages.dev/datenschutz>.
+The app sends account and gameplay data to Supabase. During active matches, GPS fixes are stored as current positions and location history for gameplay and results.
 
-The browser build contains a Supabase publishable/anon key because it is a client-side app. That key is not an admin credential; authorization must be enforced by the Supabase project's access policies. This deployment repository does not contain those policies, so it cannot establish whether the live database configuration is correct.
-
-## License
-
-ShadowPing's application source and generated deployment files are proprietary and are not offered under an open-source license. Third-party libraries retain their own licenses.
->>>>>>> 855b45085f761dff22a4274ed40b854ec7128291
+The browser build contains a Supabase publishable/anon key because it is a client-side application. That key is not an admin credential; database authorization must be enforced with Supabase Row Level Security policies. Never expose the service-role key in the web, iOS, or Android app.

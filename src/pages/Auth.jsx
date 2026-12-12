@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 import { PERMISSIONS_KEY } from '../lib/constants'
 import { useTranslation } from '../lib/i18n'
 
-const HTTPS_AUTH_URL = 'https://shadowping.pages.dev/auth'
+const HTTPS_AUTH_URL = 'https://shadowping.twils.de/auth'
 const APP_AUTH_URL = 'shadowping://auth-callback'
 
 function getOAuthRedirectUrl() {
@@ -63,7 +63,12 @@ export default function Auth() {
     try {
       if (mode === 'register') {
         const { error: e1 } = await supabase.auth.signUp({
-          email: identifier.trim(), password, options: { data: { username: username.trim().replace(/^@/, ''), display_name: displayName.trim() } },
+          email: identifier.trim(),
+          password,
+          options: {
+            data: { username: username.trim().replace(/^@/, ''), display_name: displayName.trim() },
+            emailRedirectTo: getOAuthRedirectUrl(),
+          },
         })
         if (e1) throw e1
         setSent(true); setError(t('auth.sent'))
