@@ -1,0 +1,13 @@
+name = "shadowping"
+main = "src/workers.js"
+compatibility_date = "2024-01-01"
+
+[build]
+  command = "npm run build"
+  bucket = "dist"
+
+[env.production]
+  VARIABLE = "value"
+
+[settings]
+  node_compat = true
