@@ -29,6 +29,14 @@ export default {
       return handleAPI(request, url)
     }
 
+    // APKs are release artifacts, not Worker static assets.
+    if (url.pathname === '/shadowping.apk') {
+      return Response.redirect(
+        'https://github.com/tammo2701/shadowping_android/releases',
+        302,
+      )
+    }
+
     // Serve static assets via ASSETS binding
     if (url.pathname.startsWith('/assets/') ||
         url.pathname.startsWith('/manifest') || 
